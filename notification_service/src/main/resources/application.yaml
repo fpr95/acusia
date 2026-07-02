@@ -1,0 +1,87 @@
+#server:
+#  port: 8086
+
+spring:
+  application:
+    name: notification_service
+
+  datasource:
+    url: jdbc:mysql://patria-mysql:3306/ms_notifications
+    username: "user_notifications"
+    password: "ms.Notifications.1"
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  security:
+    admin:
+      stupidly:
+        fixed:
+          username: admin
+          password: admin123
+
+exe:
+  scrap-deputies:
+    service:
+      url: http://patria-scrap-diputados:8080
+  scrap-voting:
+    service:
+      url: http://scrap-voting:8080
+  scrap-locations:
+    service:
+      url: http://patria-scrap-locations:8080
+  deputy-profile:
+    service:
+      url: http://patria-diputado-profile:8080
+
+attendance:
+  service:
+    url: http://scrap-attendance:8080
+
+voting:
+  service:
+    url: http://scrap-voting:8080
+
+legislations:
+  legislation:
+    current: 58
+
+
+
+
+profile:
+  service:
+    url: http://patria-diputado-profile:8080
+
+scrap-diputado:
+  service:
+    url: http://localhost:8081
+
+scrap-location:
+  service:
+    url: http://localhost:8082
+
+scrap-voting:
+  service:
+    url: http://localhost:8083
+
+scrap-ballots:
+  service:
+    url: http://localhost:8084
+
+scrap-locations:
+  service:
+    url: http://localhost:8091
+
+scrap-profile:
+  service:
+    url: http://localhost:8092

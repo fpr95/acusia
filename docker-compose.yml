@@ -1,0 +1,140 @@
+services:
+
+  mysql:
+    image: mysql:8.0.29
+    container_name: patria-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "3308:3306"
+    networks:
+      - patria-net
+
+  scrap-diputados:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./scrap_diputados_service/Dockerfile
+    container_name: patria-scrap-diputados
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://patria-mysql:3306/ms_scrap_diputados
+      SPRING_DATASOURCE_USERNAME: user_scrap_diputados
+      SPRING_DATASOURCE_PASSWORD: ms.SDiputados.1
+    ports:
+      - "8090:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - patria-net
+
+  scrap-locations:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./scrap_locations_service/Dockerfile
+    container_name: patria-scrap-locations
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://patria-mysql:3306/ms_scrap_locations
+      SPRING_DATASOURCE_USERNAME: user_scrap_locations
+      SPRING_DATASOURCE_PASSWORD: ms.SLocations.1
+    ports:
+      - "8091:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - patria-net
+
+  diputado-profile:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./diputado_profile_service/Dockerfile
+    container_name: patria-diputado-profile
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://patria-mysql:3306/ms_profile
+      SPRING_DATASOURCE_USERNAME: user_profiles
+      SPRING_DATASOURCE_PASSWORD: ms.Profiles.1
+    ports:
+      - "8092:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - patria-net
+
+
+  notification-service:
+    image: notification-service:latest
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./notification_service/Dockerfile
+    container_name: notification-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://patria-mysql:3306/ms_notifications
+      SPRING_DATASOURCE_USERNAME: user_notifications
+      SPRING_DATASOURCE_PASSWORD: ms.Notifications.1
+    ports:
+      - "8086:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - patria-net
+
+
+  scrap-voting:
+    image: voting-service:latest
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./scrap_voting_service/Dockerfile
+    container_name: scrap-voting
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://patria-mysql:3306/ms_scrap_voting
+      SPRING_DATASOURCE_USERNAME: user_voting
+      SPRING_DATASOURCE_PASSWORD: ms.Voting.1
+    ports:
+      - "8083:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - patria-net
+
+
+  scrap-attendance:
+    image: attendance-service:latest
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: ./scrap_attendance_service/Dockerfile
+    container_name: scrap-attendance
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://patria-mysql:3306/ms_scrap_attendance
+      SPRING_DATASOURCE_USERNAME: user_attendance
+      SPRING_DATASOURCE_PASSWORD: ms.Attendance.1
+    ports:
+      - "8085:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - patria-net
+
+volumes:
+  mysql-data:
+
+networks:
+  patria-net:
+    driver: bridge

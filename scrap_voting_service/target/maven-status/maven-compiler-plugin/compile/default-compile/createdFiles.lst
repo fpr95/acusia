@@ -1,0 +1,11 @@
+cl\patria\scrap_voting_service\util\config\SwaggerConfig.class
+cl\patria\scrap_voting_service\model\votacion\VotoDiputado.class
+cl\patria\scrap_voting_service\service\VotacionService.class
+cl\patria\scrap_voting_service\util\config\WebClientConfig.class
+cl\patria\scrap_voting_service\ScrapVotingServiceApplication.class
+cl\patria\scrap_voting_service\repository\VotoDiputadoRepository.class
+cl\patria\scrap_voting_service\service\impl\IVotacionService.class
+cl\patria\scrap_voting_service\model\votacion\Votacion.class
+cl\patria\scrap_voting_service\model\votacion\VotoDiputadoId.class
+cl\patria\scrap_voting_service\repository\VotacionRepository.class
+cl\patria\scrap_voting_service\controller\VotacionController.class

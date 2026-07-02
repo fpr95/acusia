@@ -1,0 +1,10 @@
+cl\patria\common\sesion\AsistenciaResponse.class
+cl\patria\common\notificacion\NotificacionResponse.class
+cl\patria\common\sesion\SesionResponse.class
+cl\patria\common\legislacion\TramiteResponse.class
+cl\patria\common\votacion\VotoDiputadoResponse.class
+cl\patria\common\notificacion\NotificacionRequest.class
+cl\patria\common\legislacion\BoletinResponse.class
+cl\patria\common\votacion\VotacionResponse.class
+cl\patria\common\sesion\LegislaturaResponse.class
+cl\patria\common\diputado\DiputadoResponse.class

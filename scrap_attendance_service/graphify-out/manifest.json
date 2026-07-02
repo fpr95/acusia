@@ -1,0 +1,82 @@
+{
+  ".opencode/opencode.json": {
+    "mtime": 1781551316.5410755,
+    "ast_hash": "f2ae21510d07365eb2bce8159272c7a0",
+    "semantic_hash": ""
+  },
+  ".opencode/plugins/graphify.js": {
+    "mtime": 1781551316.5384564,
+    "ast_hash": "32b67963417a30cb80544e0b2a56a98d",
+    "semantic_hash": ""
+  },
+  "mvnw": {
+    "mtime": 1778955017.9487185,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": ""
+  },
+  "src/main/java/cl/patria/attendance_service/AttendanceServiceApplication.java": {
+    "mtime": 1778955018.1587622,
+    "ast_hash": "0e0b8fc36594157239c37618ea989fe4",
+    "semantic_hash": ""
+  },
+  "src/main/java/cl/patria/attendance_service/config/WebClientConfig.java": {
+    "mtime": 1778959448.5407796,
+    "ast_hash": "a2f68a289999463c2fbcce295a9d4770",
+    "semantic_hash": ""
+  },
+  "src/main/java/cl/patria/attendance_service/controller/AttendanceController.java": {
+    "mtime": 1779047665.080034,
+    "ast_hash": "dadc54624aba3d090e5411d33436ac7f",
+    "semantic_hash": ""
+  },
+  "src/main/java/cl/patria/attendance_service/model/Asistencia.java": {
+    "mtime": 1779046585.2271075,
+    "ast_hash": "9e0e931cdedeb1c3a46fa743b863c9ab",
+    "semantic_hash": ""
+  },
+  "src/main/java/cl/patria/attendance_service/model/AsistenciaId.java": {
+    "mtime": 1779046576.4303393,
+    "ast_hash": "204fbe4506c44f15a6f99f9dd405a3b6",
+    "semantic_hash": ""
+  },
+  "src/main/java/cl/patria/attendance_service/model/Sesion.java": {
+    "mtime": 1779046170.2181132,
+    "ast_hash": "be6048e4e29d86fc1e022db954503a88",
+    "semantic_hash": ""
+  },
+  "src/main/java/cl/patria/attendance_service/repository/AsistenciaRepository.java": {
+    "mtime": 1779046602.7879958,
+    "ast_hash": "a24a148ecda88ff196c315e44a2c6312",
+    "semantic_hash": ""
+  },
+  "src/main/java/cl/patria/attendance_service/repository/SesionRepository.java": {
+    "mtime": 1779046597.776446,
+    "ast_hash": "3caf7ea4546d6accc3003d8b838eb5a3",
+    "semantic_hash": ""
+  },
+  "src/main/java/cl/patria/attendance_service/service/AttendanceService.java": {
+    "mtime": 1779046722.1599967,
+    "ast_hash": "c081c69aabbf0ebd7802e2512b79739d",
+    "semantic_hash": ""
+  },
+  "src/main/java/cl/patria/attendance_service/service/impl/IAttendanceService.java": {
+    "mtime": 1779047660.2668815,
+    "ast_hash": "51df60793e8f9edaa40dc45c8f7c0e6c",
+    "semantic_hash": ""
+  },
+  "src/main/resources/db/migration/V1__init.sql": {
+    "mtime": 1779045976.032122,
+    "ast_hash": "857dc13c801f017de9946c816b1391d1",
+    "semantic_hash": ""
+  },
+  "src/test/java/cl/patria/attendance_service/AttendanceServiceApplicationTests.java": {
+    "mtime": 1778955018.0416,
+    "ast_hash": "93a0e3ccb2923a250357a654b843a87d",
+    "semantic_hash": ""
+  },
+  "src/main/resources/application.yaml": {
+    "mtime": 1779076508.2777638,
+    "ast_hash": "bb8c16fce29b687c2ab61fc267841ae6",
+    "semantic_hash": ""
+  }
+}
